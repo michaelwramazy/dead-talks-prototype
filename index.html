@@ -100,8 +100,8 @@ body{
   text-shadow:0 0 26px rgba(212,169,78,.30);
 }
 .tagline{
-  text-align:center;font-size:12.5px;font-weight:300;
-  color:rgba(239,223,192,.62);margin:8px 0 22px;letter-spacing:.015em;
+  text-align:center;font-size:14px;font-weight:400;
+  color:rgba(239,223,192,.72);margin:8px 0 22px;letter-spacing:.015em;
 }
 
 /* ---------- tarot cover art (CSS stand-in for artwork_path) ---------- */
@@ -166,7 +166,7 @@ body{
   margin:0;color:var(--parchment);letter-spacing:.005em;
 }
 .cover-caption .beings{
-  font-family:var(--body);font-weight:300;font-size:13px;
+  font-family:var(--body);font-weight:400;font-size:14px;
   color:var(--gold);margin-top:9px;letter-spacing:.03em;
 }
 .cover-caption .beings .x{opacity:.55;margin:0 7px}
@@ -204,16 +204,16 @@ body{
 .finder-btn:hover{opacity:1}
 .finder-field{
   width:0;opacity:0;padding:0;border:0;border-bottom:1px solid rgba(212,169,78,.55);
-  background:none;color:var(--parchment);font-family:var(--body);font-size:14px;outline:none;
+  background:none;color:var(--parchment);font-family:var(--body);font-size:16px;outline:none;
   transition:width .28s cubic-bezier(.2,.75,.3,1),opacity .2s;
 }
-.finder-field::placeholder{color:rgba(239,223,192,.45);font-style:italic}
+.finder-field::placeholder{color:rgba(239,223,192,.6);font-style:italic}
 .finder-field::-webkit-search-cancel-button{-webkit-appearance:none}
 .section-head.searching .finder{flex:1}
 .section-head.searching .rule{display:none}
 .section-head.searching .finder-field{width:100%;opacity:1;padding:4px 2px}
 .finder-empty{
-  margin:6px 4px 0;font-size:13px;font-style:italic;color:rgba(239,223,192,.55);text-align:center;
+  margin:6px 4px 0;font-size:14px;font-style:italic;color:rgba(239,223,192,.68);text-align:center;
 }
 
 
@@ -248,7 +248,7 @@ body{
 .tab{
   background:none;border:0;cursor:pointer;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:5px;
-  color:rgba(239,223,192,.45);font-family:var(--body);font-size:10.5px;
+  color:rgba(239,223,192,.62);font-family:var(--body);font-size:11px;
   letter-spacing:.035em;position:relative;padding-top:6px;
 }
 .tab.active{color:var(--gold)}
@@ -279,7 +279,7 @@ body{
   font-family:var(--display);font-weight:500;font-size:22px;
   color:var(--parchment);margin:0 0 5px;letter-spacing:.01em;
 }
-.reading-head p{margin:0;font-size:12px;font-weight:300;color:rgba(239,223,192,.55)}
+.reading-head p{margin:0;font-size:13.5px;font-weight:400;color:rgba(239,223,192,.68)}
 .voice-head{
   display:flex;align-items:center;gap:10px;margin:22px 2px 12px;
 }
@@ -296,16 +296,16 @@ body{
   font-family:var(--display);
 }
 .passage .q{
-  font-size:15px;line-height:1.5;color:var(--ink);margin:0 0 8px;
+  font-size:16px;line-height:1.5;color:var(--ink);margin:0 0 8px;
   font-weight:400;
 }
 .passage .a{
-  font-family:var(--body);font-size:10.5px;font-style:italic;font-weight:300;
+  font-family:var(--body);font-size:12px;font-style:italic;font-weight:400;
   color:var(--ink-soft);margin:0;
 }
 .passage .n{
-  float:right;font-family:var(--body);font-size:9.5px;font-style:normal;
-  color:rgba(44,35,23,.4);letter-spacing:.05em;
+  float:right;font-family:var(--body);font-size:10.5px;font-style:normal;
+  color:rgba(44,35,23,.55);letter-spacing:.05em;
 }
 .passage:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
 .passage.is-paraphrase{background:#e7d8bb}
@@ -357,25 +357,26 @@ body{
   color:var(--parchment);margin:0 0 6px;text-align:center;
 }
 .sheet p{
-  margin:0 0 18px;font-size:12.5px;font-weight:300;line-height:1.55;
-  color:rgba(239,223,192,.62);text-align:center;
+  margin:0 0 18px;font-size:14px;font-weight:400;line-height:1.55;
+  color:rgba(239,223,192,.72);text-align:center;
 }
 .sheet input{
   width:100%;padding:13px 14px;border-radius:7px;
   background:rgba(8,14,34,.6);border:1px solid rgba(212,169,78,.3);
-  color:var(--parchment);font-family:var(--body);font-size:14px;
+  color:var(--parchment);font-family:var(--body);font-size:16px;
   margin-bottom:11px;
 }
 .sheet input:focus{outline:none;border-color:var(--gold)}
 .primary,
 .sheet .primary{
   width:100%;padding:13px;border-radius:7px;cursor:pointer;
-  background:linear-gradient(150deg,#1b2a55,#0B1229);
-  border:1px solid rgba(212,169,78,.5);color:var(--parchment);
-  font-family:var(--display);font-size:16px;
+  background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+  border:1px solid var(--gold-dim);color:#1d1406;
+  font-family:var(--display);font-size:17px;font-weight:600;
+  box-shadow:0 0 18px rgba(212,169,78,.25);
 }
 .primary:hover,
-.sheet .primary:hover{border-color:var(--gold-bright)}
+.sheet .primary:hover{filter:brightness(1.05)}
 /* Continue with Google — the shortest way in, so it sits above the
    email form rather than under it */
 .google-btn{
@@ -391,13 +392,13 @@ body{
 .auth-or{
   display:flex;align-items:center;gap:10px;margin:14px 0 13px;
   font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  color:rgba(239,223,192,.4);
+  color:rgba(239,223,192,.6);
 }
 .auth-or .line{flex:1;height:1px;background:rgba(212,169,78,.22)}
 
 .sheet .ghost{
   width:100%;margin-top:9px;padding:10px;background:none;border:0;
-  color:rgba(239,223,192,.5);font-family:var(--body);font-size:12px;cursor:pointer;
+  color:rgba(239,223,192,.68);font-family:var(--body);font-size:13px;cursor:pointer;
 }
 .sheet .ghost.linky{
   margin-top:2px;padding:7px;color:var(--gold);opacity:.85;
@@ -405,12 +406,12 @@ body{
 }
 .sheet .ghost.linky:hover{opacity:1;text-decoration:underline}
 .sheet .fineprint{
-  margin:14px 0 0;font-size:10.5px;line-height:1.5;
-  color:rgba(239,223,192,.4);
+  margin:14px 0 0;font-size:11.5px;line-height:1.5;
+  color:rgba(239,223,192,.6);
 }
 .home-disclaimer{
   display:block;margin:22px auto 8px;padding:8px;background:none;border:0;
-  color:rgba(239,223,192,.35);font-family:var(--body);font-size:11px;
+  color:rgba(239,223,192,.6);font-family:var(--body);font-size:12px;
   letter-spacing:.02em;text-decoration:underline;cursor:pointer;
 }
 .home-disclaimer:hover{color:rgba(239,223,192,.6)}
@@ -425,12 +426,12 @@ body{
   font-family:var(--display);font-weight:500;font-size:22px;
   color:var(--parchment);margin:0 0 5px;
 }
-.mine-head p{margin:0;font-size:12px;font-weight:300;color:rgba(239,223,192,.55)}
+.mine-head p{margin:0;font-size:13.5px;font-weight:400;color:rgba(239,223,192,.68)}
 .mine-tabs{display:flex;gap:8px;margin-bottom:16px}
 .mine-tabs button{
   flex:1;padding:9px;border-radius:6px;cursor:pointer;
   background:rgba(255,255,255,.04);border:1px solid rgba(212,169,78,.22);
-  color:rgba(239,223,192,.66);font-family:var(--body);font-size:11.5px;
+  color:rgba(239,223,192,.78);font-family:var(--body);font-size:12px;
   letter-spacing:.08em;text-transform:uppercase;
 }
 .mine-tabs button.on{
@@ -453,7 +454,7 @@ body{
 .sheet textarea{
   width:100%;padding:12px 14px;border-radius:7px;min-height:84px;resize:vertical;
   background:rgba(8,14,34,.6);border:1px solid rgba(212,169,78,.3);
-  color:var(--parchment);font-family:var(--body);font-size:13px;
+  color:var(--parchment);font-family:var(--body);font-size:16px;
   line-height:1.5;margin-bottom:6px;
 }
 .sheet textarea:focus{outline:none;border-color:var(--gold)}
@@ -462,10 +463,10 @@ body{
   text-transform:uppercase;color:var(--gold);margin:0 0 6px;font-weight:400;
 }
 .sheet .counter{
-  text-align:right;font-size:10.5px;color:rgba(239,223,192,.4);margin:0 0 14px;
+  text-align:right;font-size:11.5px;color:rgba(239,223,192,.6);margin:0 0 14px;
 }
 .sheet .who{
-  text-align:center;font-size:11.5px;color:rgba(239,223,192,.5);
+  text-align:center;font-size:12.5px;color:rgba(239,223,192,.65);
   margin:0 0 18px;word-break:break-all;
 }
 .avatar-pick{
@@ -544,7 +545,7 @@ body{
 
 .times{
   display:flex;justify-content:space-between;font-family:var(--body);
-  font-size:10.5px;color:rgba(239,223,192,.5);margin:0 0 18px;
+  font-size:11.5px;color:rgba(239,223,192,.65);margin:0 0 18px;
   font-variant-numeric:tabular-nums;
 }
 .transport{display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:6px}
@@ -569,7 +570,7 @@ body{
 }
 .nowbar.show{display:flex}
 .nowbar .t{
-  flex:1;min-width:0;font-family:var(--display);font-size:12.5px;
+  flex:1;min-width:0;font-family:var(--display);font-size:13.5px;
   color:var(--parchment);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-align:left;background:none;border:0;cursor:pointer;padding:0;
 }
@@ -593,8 +594,8 @@ body{
 }
 .sheet .danger:hover{border-color:var(--rose);color:var(--rose)}
 .mine-empty{
-  text-align:center;padding:34px 20px;font-size:13px;font-weight:300;
-  color:rgba(239,223,192,.5);line-height:1.6;
+  text-align:center;padding:34px 20px;font-size:14.5px;font-weight:400;
+  color:rgba(239,223,192,.68);line-height:1.6;
 }
 
 /* ---------- library: the cards fanned like a spread ---------- */
@@ -604,7 +605,7 @@ body{
   color:var(--parchment);margin:0 0 5px;letter-spacing:.01em;
 }
 .library-head p{
-  margin:0;font-size:12.5px;font-weight:300;color:rgba(239,223,192,.55);
+  margin:0;font-size:14px;font-weight:400;color:rgba(239,223,192,.68);
 }
 .spread{
   position:relative;display:flex;flex-direction:column;align-items:center;
@@ -712,7 +713,7 @@ body{
 }
 .reveal-hint{
   display:flex;align-items:center;justify-content:center;gap:9px;
-  color:rgba(239,223,192,.62);font-size:13px;font-weight:300;
+  color:rgba(239,223,192,.75);font-size:14.5px;font-weight:400;
   margin-top:18px;letter-spacing:.02em;
 }
 .card-actions{
@@ -757,12 +758,12 @@ body{
   text-align:center;margin:0 0 15px;color:var(--ink);letter-spacing:.004em;
 }
 .meta{
-  text-align:center;font-size:12.5px;color:var(--ink-soft);
+  text-align:center;font-size:13px;color:var(--ink-soft);
   display:flex;align-items:center;justify-content:center;gap:11px;font-weight:400;
 }
 .meta .sep{color:var(--gold-dim);font-size:10px}
 .beings-line{
-  text-align:center;font-size:13.5px;color:var(--ink);margin-top:7px;font-weight:400;
+  text-align:center;font-size:14.5px;color:var(--ink);margin-top:7px;font-weight:400;
 }
 .beings-line .dot{color:var(--gold-dim);margin:0 7px}
 
@@ -774,8 +775,8 @@ body{
 .ornament .mark{font-size:11px;opacity:.85}
 
 .standfirst{
-  text-align:center;font-size:13.5px;line-height:1.62;color:var(--ink-soft);
-  font-weight:300;margin:0 auto;max-width:31ch;
+  text-align:center;font-size:15px;line-height:1.62;color:var(--ink-soft);
+  font-weight:400;margin:0 auto;max-width:31ch;
 }
 
 .divider-label{
@@ -798,14 +799,17 @@ body{
   background:rgba(255,255,255,.20);
   padding:11px 4px 9px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;gap:6px;
-  font-family:var(--body);font-size:11px;color:var(--ink);
+  font-family:var(--body);font-size:12px;color:var(--ink);
   transition:background .2s,border-color .2s,transform .12s;
 }
 .xp:hover{background:rgba(255,255,255,.46);border-color:rgba(122,96,48,.8)}
 .xp:active{transform:scale(.97)}
 .xp:focus-visible{outline:2px solid #8a6e32;outline-offset:2px}
-.xp[disabled]{opacity:.34;cursor:not-allowed}
+.xp[disabled]{opacity:.38;cursor:not-allowed;border-style:dashed}
 .xp svg{color:var(--ink)}
+/* the first door that is actually open is the gold one */
+.xp.lead{background:linear-gradient(180deg,var(--gold-bright),var(--gold));border-color:var(--gold-dim);box-shadow:0 3px 12px rgba(138,110,50,.4)}
+.xp.lead:hover{background:linear-gradient(180deg,#f7d78f,var(--gold));border-color:var(--gold-dim)}
 
 .wisdom-list{display:flex;flex-direction:column;gap:9px}
 /* the little glass on the Wisdom Codes line, and its field */
@@ -816,7 +820,7 @@ body{
 .codes-glass:hover,.codes-glass.open{color:var(--gold);opacity:1}
 .codes-field{
   display:block;width:100%;margin:2px 0 10px;padding:6px 2px;border:0;border-bottom:1px solid rgba(122,96,48,.45);
-  background:none;color:var(--ink);font-family:var(--body);font-size:14px;outline:none;
+  background:none;color:var(--ink);font-family:var(--body);font-size:16px;outline:none;
 }
 .codes-field::placeholder{color:var(--ink-soft);font-style:italic;opacity:.8}
 .codes-field::-webkit-search-cancel-button{-webkit-appearance:none}
@@ -846,7 +850,7 @@ body{
   border-right:1px solid rgba(212,169,78,.28);
 }
 .wisdom-row .name{
-  flex:1;padding:0 13px;font-family:var(--display);font-size:15.5px;
+  flex:1;padding:0 13px;font-family:var(--display);font-size:16.5px;
   color:var(--parchment);letter-spacing:.012em;
 }
 .wisdom-row .chev{padding-right:13px;color:var(--gold);opacity:.85;display:flex}
@@ -881,8 +885,8 @@ body{
 .wc-quote .mark.open{margin-right:5px}
 .wc-quote .mark.close{margin-left:4px}
 .wc-attrib{
-  text-align:center;font-style:italic;font-size:13px;color:var(--ink-soft);
-  font-weight:300;letter-spacing:.015em;
+  text-align:center;font-style:italic;font-size:14px;color:var(--ink-soft);
+  font-weight:400;letter-spacing:.015em;
 }
 .wc-actions{display:flex;justify-content:space-around;padding:6px 12px 0}
 .wc-actions .iconbtn{color:var(--ink);opacity:.72}
@@ -1034,8 +1038,8 @@ body{
 /* .sheet p is centred, and is more specific than a bare class, so the
    editor's notes have to say so explicitly */
 .sheet .edit-note{
-  margin:0 0 9px;font-size:11.5px;font-weight:300;line-height:1.5;
-  color:rgba(239,223,192,.6);text-align:left;
+  margin:0 0 9px;font-size:12.5px;font-weight:400;line-height:1.5;
+  color:rgba(239,223,192,.7);text-align:left;
 }
 .song-row{
   display:flex;align-items:center;gap:8px;margin-bottom:7px;
@@ -1067,10 +1071,10 @@ body{
   font-size:11px;letter-spacing:.04em;color:var(--parchment);
 }
 .who-face img{width:100%;height:100%;object-fit:cover}
-.who-name{font-size:13.5px;font-weight:300;color:rgba(239,223,192,.9)}
+.who-name{font-size:13.5px;font-weight:400;color:rgba(239,223,192,.9)}
 .who-empty{
-  text-align:center;font-size:12.5px;font-weight:300;
-  color:rgba(239,223,192,.55);padding:16px 0 6px;margin:0;
+  text-align:center;font-size:14px;font-weight:400;
+  color:rgba(239,223,192,.68);padding:16px 0 6px;margin:0;
 }
 #who-list{max-height:46vh;overflow-y:auto;margin-bottom:16px}
 .wc-actions .iconbtn.on{color:var(--rose);opacity:1}
@@ -1101,7 +1105,7 @@ body{
   position:absolute;left:50%;bottom:96px;transform:translate(-50%,14px);
   background:rgba(8,14,34,.96);border:1px solid rgba(212,169,78,.45);
   color:var(--parchment);padding:10px 18px;border-radius:20px;
-  font-size:12.5px;letter-spacing:.02em;opacity:0;pointer-events:none;
+  font-size:13.5px;letter-spacing:.02em;opacity:0;pointer-events:none;
   transition:opacity .25s,transform .25s;z-index:80;white-space:nowrap;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -1119,18 +1123,8 @@ body{
   .view{padding-left:18px;padding-right:18px}
   .tabbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));flex-basis:auto}
   .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-  .legend{
-    display:block;padding:18px 22px 32px;background:var(--navy-deep);
-    width:100%;border-top:1px solid rgba(212,169,78,.18);
-  }
 }
 
-/* ---------- caption under phone ---------- */
-.legend{
-  width:390px;max-width:100%;color:rgba(239,223,192,.5);
-  font-size:12.5px;line-height:1.65;text-align:center;font-weight:300;
-}
-.legend b{color:var(--gold);font-weight:400}
 
 /* =========================================================
    PLAY LAYER (2026-09-28): sigil, resonance, today's Code,
@@ -1141,7 +1135,7 @@ body{
 .today .sig{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:var(--gold-bright);background:rgba(8,14,34,.6);border:1px solid rgba(212,169,78,.35)}
 .today .k{font:600 10.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .today .t{font:600 18px/1.15 var(--display);color:var(--parchment)}
-.today .s{font-size:11.5px;color:rgba(239,223,192,.65)}
+.today .s{font-size:12.5px;color:rgba(239,223,192,.75)}
 .today .fl{display:flex;gap:3px}
 .today .fl i{width:8px;height:8px;border-radius:50%;background:rgba(239,223,192,.18)}
 .today .fl i.on{background:var(--gold-bright);box-shadow:0 0 6px rgba(239,203,124,.8)}
@@ -1157,7 +1151,7 @@ body{
 .day-stage .ff q{font:italic 500 19px/1.35 var(--display);quotes:none}
 .day-stage .ff .a{font-size:12px;color:var(--ink-soft)}
 .day-stage .fb .t{font:600 22px var(--display);color:var(--parchment)}
-.day-stage .fb small{color:rgba(239,223,192,.6)}
+.day-stage .fb small{color:rgba(239,223,192,.72)}
 
 .play-btn{display:block;width:100%;padding:13px;border-radius:12px;border:1px solid var(--gold);background:linear-gradient(180deg,var(--gold-bright),var(--gold));color:#1d1406;font:600 14px var(--body);cursor:pointer}
 .play-btn[disabled]{opacity:.5;cursor:default}
@@ -1209,17 +1203,17 @@ body{
 .sky-head{text-align:center;padding:6px 0 10px}
 .sky-head .nm{font:600 28px var(--display);color:var(--parchment);margin-top:6px}
 .sky-head .tt{font:600 10.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.sky-head .gd{font-size:12.5px;color:rgba(239,223,192,.65)}
+.sky-head .gd{font-size:13.5px;color:rgba(239,223,192,.75)}
 .sky-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
 .sky-stats div{border:1px solid rgba(212,169,78,.3);border-radius:12px;padding:10px 6px;text-align:center}
 .sky-stats b{display:block;font:600 22px var(--body);color:var(--gold-bright);font-variant-numeric:lining-nums tabular-nums}
-.sky-stats span{font-size:11px;color:rgba(239,223,192,.65)}
+.sky-stats span{font-size:12px;color:rgba(239,223,192,.75)}
 .sky-box{border:1px solid rgba(212,169,78,.3);border-radius:16px;background:radial-gradient(circle at 50% 120%,#1c2560,#070b1e);position:relative;margin-bottom:14px}
 .sky-box svg{display:block;width:100%;height:auto}
-.sky-box .cap{position:absolute;left:12px;bottom:8px;font-size:11.5px;color:rgba(239,223,192,.6)}
+.sky-box .cap{position:absolute;left:12px;bottom:8px;font-size:12.5px;color:rgba(239,223,192,.72)}
 .sky-list button{display:grid;grid-template-columns:22px 1fr;gap:10px;width:100%;padding:10px 2px;border:0;border-bottom:1px solid rgba(212,169,78,.18);background:none;color:var(--parchment);text-align:left;font:14px var(--body);cursor:pointer}
 .sky-list button svg{color:var(--gold-bright)}
-.sky-list small{display:block;color:rgba(239,223,192,.6);font-size:12px}
+.sky-list small{display:block;color:rgba(239,223,192,.72);font-size:12.5px}
 .sky-sec{font:600 20px var(--display);color:var(--parchment);margin:18px 0 6px}
 .circle-note{border:1px dashed rgba(212,169,78,.45);border-radius:12px;padding:12px 14px;font-size:13px;color:rgba(239,223,192,.78);margin-bottom:10px}
 .now-me{display:flex;align-items:center;gap:8px;font-size:13px;color:#7FC6C0;margin:4px 0 10px}
@@ -1234,14 +1228,14 @@ body{
 .circle-face{width:40px;height:40px;border-radius:50%;overflow:hidden;display:grid;place-items:center;border:1px solid rgba(212,169,78,.5);background:#0B1229;font-size:13px;color:var(--parchment)}
 .circle-face img,.circle-face svg{width:100%;height:100%;object-fit:cover}
 .circle-row b{display:block;font-weight:500;font-size:14px;color:var(--parchment)}
-.circle-row .st{font-size:12px;color:rgba(239,223,192,.55)}
+.circle-row .st{font-size:12.5px;color:rgba(239,223,192,.68)}
 .circle-row .st.live{color:#7FC6C0;display:flex;align-items:center;gap:6px}
 .circle-row .acts{display:flex;gap:6px;align-items:center}
 .mini-btn{padding:6px 11px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold-bright);font:12px var(--body);cursor:pointer}
 .mini-btn.quiet{border-color:rgba(239,223,192,.25);color:rgba(239,223,192,.6)}
 .echo-card{border:1px dashed rgba(212,169,78,.55);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}
 .echo-card q{display:block;font:italic 500 16px/1.3 var(--display);color:var(--parchment);quotes:none}
-.echo-card small{color:rgba(239,223,192,.6);font-size:11.5px}
+.echo-card small{color:rgba(239,223,192,.72);font-size:12.5px}
 .echo-card button{background:none;border:0;color:rgba(239,223,192,.5);cursor:pointer;font-size:18px;line-height:1;padding:2px 4px}
 .pick-list button{display:grid;grid-template-columns:22px 1fr;gap:10px;width:100%;padding:10px 4px;border:0;border-bottom:1px solid rgba(212,169,78,.18);background:none;color:var(--parchment);text-align:left;font:14px var(--body);cursor:pointer}
 .pick-list button:hover{background:rgba(212,169,78,.08)}
@@ -1788,12 +1782,6 @@ body{
 
   <div class="toast" id="toast"></div>
 </div>
-
-<p class="legend">
-  Every field on these screens is read from a column in Supabase. Tap the featured card
-  to reveal the session, then open a <b>Wisdom Code</b>. The attribution line under each
-  quote is <b>not null</b> in the database, so a code can never be published without it.
-</p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script>
@@ -33744,6 +33732,9 @@ function renderSession(){
     return `<button class="xp" data-xp="${x.key}" ${ready?"":"disabled"}>
       ${svg(x.icon,21)}<span>${x.label}</span>${badge}</button>`;
   }).join("");
+  // the first door that is actually open gets the gold treatment
+  const leadXp = exp.querySelector(".xp:not([disabled])");
+  if(leadXp) leadXp.classList.add("lead");
 
   $$("[data-xp]").forEach(b=>b.addEventListener("click",()=>{
     const x = XP.find(v=>v.key===b.dataset.xp);
