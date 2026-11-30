@@ -35285,6 +35285,7 @@ async function refreshAccount(){
   paintKeepState();
   renderMine();
   renderHome();      // the red hearts on the tiles depend on who is signed in
+  punchCheck();      // Punch Feedback: show or hide Michael's tab for whoever this now is
   if(me){
     closeAuth();
     if(pendingAction){
@@ -35294,6 +35295,38 @@ async function refreshAccount(){
       else if(a === "love") toggleLike(currentTarget(), $("#wc-like"));
     }
   }
+}
+
+/* ---------- Punch Feedback (Michael's voice-feedback tab) ----------
+   Only for an account that passes the database check punch_allowed() (Michael, or an
+   administrator). Everyone else never loads the kit and never sees a tab. Every failure
+   is swallowed: Punch Feedback can never break sign-in or any screen. */
+let punchTab = null, punchTicket = 0;
+const PUNCH_VIEWS = { home:"Home", card:"Session card", wisdom:"Lines of insight", reading:"Reading",
+                      mine:"My shelf", admin:"Inventory", library:"Library", sky:"Circle" };
+function punchPage(){
+  const v = document.querySelector(".view.active");
+  return (v && PUNCH_VIEWS[v.id.replace("view-","")]) || "Home";
+}
+async function punchCheck(){
+  const mine = ++punchTicket;
+  try{
+    if(!me || !db){ if(punchTab) punchTab.setVisible(false); return; }
+    const { data, error } = await db.rpc("punch_allowed");
+    if(mine !== punchTicket) return;                   // overtaken by a newer sign-in change
+    if(error || data !== true){ if(punchTab) punchTab.setVisible(false); return; }
+    if(!punchTab){
+      const kit = await import("./punch-feedback.js");
+      if(mine !== punchTicket) return;
+      punchTab = kit.mountPunchFeedback({
+        project: "deadtalks", appName: "Dead Talks",
+        pages: Object.values(PUNCH_VIEWS), page: punchPage,
+        backend: kit.supabaseBackend(db, { project: "deadtalks" }),
+        theme: { accent: "#D4A94E", mode: "dark" }      // the site's gold on its night background
+      });
+    }
+    punchTab.setVisible(true);
+  }catch(e){ /* never a reason to bother anyone */ }
 }
 
 if(authReady()){
