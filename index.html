@@ -29,13 +29,41 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
-  background:var(--navy-deep);
+  /* a night sky behind the phone on desktop; mobile overrides to plain navy */
+  background:
+    radial-gradient(1.6px 1.6px at 11% 16%, rgba(239,203,124,.85), transparent 60%),
+    radial-gradient(1.2px 1.2px at 23% 64%, rgba(239,223,192,.55), transparent 60%),
+    radial-gradient(1.4px 1.4px at 31% 30%, rgba(239,203,124,.6), transparent 60%),
+    radial-gradient(1px 1px at 44% 82%, rgba(239,223,192,.45), transparent 60%),
+    radial-gradient(1.8px 1.8px at 58% 12%, rgba(239,203,124,.8), transparent 60%),
+    radial-gradient(1px 1px at 66% 48%, rgba(239,223,192,.4), transparent 60%),
+    radial-gradient(1.5px 1.5px at 74% 76%, rgba(239,203,124,.65), transparent 60%),
+    radial-gradient(1.2px 1.2px at 83% 26%, rgba(239,223,192,.55), transparent 60%),
+    radial-gradient(1.7px 1.7px at 91% 58%, rgba(239,203,124,.75), transparent 60%),
+    radial-gradient(1px 1px at 7% 86%, rgba(239,223,192,.45), transparent 60%),
+    radial-gradient(1.3px 1.3px at 50% 40%, rgba(239,203,124,.35), transparent 60%),
+    radial-gradient(1px 1px at 95% 90%, rgba(239,223,192,.5), transparent 60%),
+    radial-gradient(900px 480px at 50% -8%, #121a3f, transparent 72%),
+    var(--navy-deep);
+  background-attachment:fixed;
   font-family:var(--body);
   color:var(--parchment);
   min-height:100vh;
   display:flex;flex-direction:column;align-items:center;
   padding:28px 16px 48px;
   gap:22px;
+}
+
+/* a quiet welcome under the phone on desktop */
+.desk-quote{
+  margin:0;max-width:390px;text-align:center;
+  font-family:var(--display);font-style:italic;font-size:17.5px;line-height:1.5;
+  color:rgba(239,223,192,.82);
+}
+.desk-quote span{
+  display:block;margin-top:7px;
+  font-family:var(--body);font-style:normal;font-size:11px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
 }
 
 /* ---------- phone shell ---------- */
@@ -66,7 +94,7 @@ body{
 .view.active{display:block}
 @keyframes settle{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
-  .view,.wisdom-card{animation:none!important;transition:none!important}
+  .view,.wisdom-card,.today{animation:none!important;transition:none!important}
 }
 
 /* ---------- shared bits ---------- */
@@ -597,6 +625,12 @@ body{
   text-align:center;padding:34px 20px;font-size:14.5px;font-weight:400;
   color:rgba(239,223,192,.68);line-height:1.6;
 }
+/* an empty screen gets a small moon, not a blank stare */
+.mine-empty::before,.who-empty::before{
+  content:"☾";display:block;margin:0 auto 10px;
+  font-size:27px;line-height:1;color:var(--gold);
+  text-shadow:0 0 16px rgba(212,169,78,.55);
+}
 
 /* ---------- library: the cards fanned like a spread ---------- */
 .library-head{text-align:center;margin:6px 0 22px}
@@ -1113,6 +1147,7 @@ body{
 /* ---------- real phone: drop the frame, fill the screen ---------- */
 @media (max-width:520px){
   body{padding:0;gap:0;display:block;background:var(--navy)}
+  .desk-quote{display:none}
   .phone{
     width:100%;max-width:none;height:100dvh;min-height:100dvh;
     border:0;border-radius:0;box-shadow:none;
@@ -1130,9 +1165,20 @@ body{
    PLAY LAYER (2026-09-28): sigil, resonance, today's Code,
    your sky, celebrations. Kept on this device for now.
    ========================================================= */
-.today{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;margin:4px 0 16px;padding:12px 14px;border-radius:14px;border:1px solid rgba(212,169,78,.45);background:linear-gradient(135deg,rgba(212,169,78,.12),rgba(61,49,87,.35));color:var(--parchment);font-family:var(--body);text-align:left;cursor:pointer}
+.today{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;margin:4px 0 16px;padding:12px 14px;border-radius:14px;border:1px solid rgba(212,169,78,.65);background:linear-gradient(135deg,rgba(212,169,78,.18),rgba(61,49,87,.5) 55%,rgba(212,169,78,.1));color:var(--parchment);font-family:var(--body);text-align:left;cursor:pointer;position:relative;overflow:hidden;animation:today-breathe 5s ease-in-out infinite}
+@keyframes today-breathe{
+  0%,100%{box-shadow:0 0 0 1px rgba(212,169,78,.08),0 0 12px rgba(212,169,78,.12)}
+  50%{box-shadow:0 0 0 1px rgba(212,169,78,.18),0 0 26px rgba(212,169,78,.3)}
+}
+/* faint star dust across the sealed card */
+.today::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:
+  radial-gradient(1.5px 1.5px at 20% 28%, rgba(239,203,124,.85), transparent 60%),
+  radial-gradient(1px 1px at 68% 18%, rgba(239,203,124,.6), transparent 60%),
+  radial-gradient(1.3px 1.3px at 88% 62%, rgba(239,203,124,.7), transparent 60%),
+  radial-gradient(1px 1px at 42% 80%, rgba(239,203,124,.5), transparent 60%),
+  radial-gradient(1.2px 1.2px at 56% 46%, rgba(239,203,124,.4), transparent 60%)}
 .today:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
-.today .sig{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:var(--gold-bright);background:rgba(8,14,34,.6);border:1px solid rgba(212,169,78,.35)}
+.today .sig{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:var(--gold-bright);background:rgba(8,14,34,.6);border:1px solid rgba(212,169,78,.55);box-shadow:inset 0 0 12px rgba(212,169,78,.2)}
 .today .k{font:600 10.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 .today .t{font:600 18px/1.15 var(--display);color:var(--parchment)}
 .today .s{font-size:12.5px;color:rgba(239,223,192,.75)}
@@ -1782,6 +1828,8 @@ body{
 
   <div class="toast" id="toast"></div>
 </div>
+
+<p class="desk-quote">The conversation did not end where the body did.<span>The Dead Talks</span></p>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script>
