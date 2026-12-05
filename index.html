@@ -95,6 +95,8 @@ body{
 @keyframes settle{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){
   .view,.wisdom-card,.today{animation:none!important;transition:none!important}
+  .sheen,.day-stage.open .ff::after{animation:none!important}
+  .rise-star{display:none}
 }
 
 /* ---------- shared bits ---------- */
@@ -300,6 +302,33 @@ body{
 .flipper.flipped .face.front{position:absolute;inset:0}
 .flipper.flipped .face.back{position:relative;inset:auto}
 .flip-stage{cursor:pointer}
+
+/* a gold sheen sweeps the parchment as the card reveals */
+.sheen{
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;opacity:0;
+  background:linear-gradient(115deg,transparent 35%,rgba(212,169,78,.3) 47%,rgba(255,248,228,.55) 50%,rgba(212,169,78,.3) 53%,transparent 65%);
+  background-size:300% 100%;background-repeat:no-repeat;background-position:130% 0;
+}
+.flipper.flipped .sheen{animation:sheen-sweep 1.2s ease .5s both}
+@keyframes sheen-sweep{
+  0%{opacity:1;background-position:130% 0}
+  85%{opacity:1}
+  100%{opacity:0;background-position:-70% 0}
+}
+
+/* a kept thing sends a small star up toward the sky */
+.rise-star{
+  position:fixed;z-index:300;pointer-events:none;
+  font-size:19px;line-height:1;color:var(--gold-bright);
+  text-shadow:0 0 10px rgba(239,203,124,.95);
+  transform:translate(-50%,0);
+  animation:rise-star 1.25s ease-out forwards;
+}
+@keyframes rise-star{
+  0%{opacity:0;transform:translate(-50%,0) scale(.5)}
+  18%{opacity:1}
+  100%{opacity:0;transform:translate(-50%,-120px) scale(1.2)}
+}
 
 /* ---------- the full reading: every passage in the session ---------- */
 .reading-head{text-align:center;margin:2px 0 18px}
@@ -1192,6 +1221,14 @@ body{
 .day-stage .ff{background:linear-gradient(180deg,var(--parchment),var(--parchment-deep));color:var(--ink);transform:rotateY(180deg)}
 .day-stage.open .fb{transform:rotateY(-180deg)}
 .day-stage.open .ff{transform:rotateY(0)}
+/* the drawn Code gets the same gold sheen as a revealed card */
+.day-stage .ff{overflow:hidden}
+.day-stage.open .ff::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 35%,rgba(212,169,78,.3) 47%,rgba(255,248,228,.5) 50%,rgba(212,169,78,.3) 53%,transparent 65%);
+  background-size:300% 100%;background-repeat:no-repeat;
+  animation:sheen-sweep 1.2s ease .7s both;
+}
 .day-stage .ff .kick{font:600 10.5px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim)}
 .day-stage .ff h4{margin:0;font:600 24px/1.1 var(--display)}
 .day-stage .ff q{font:italic 500 19px/1.35 var(--display);quotes:none}
@@ -1394,6 +1431,7 @@ body{
           <div class="parchment">
                   <span class="corner tl"></span><span class="corner tr"></span>
                   <span class="corner bl"></span><span class="corner br"></span>
+                  <span class="sheen" aria-hidden="true"></span>
                   <div class="parchment-inner">
                     <h2 class="session-title" id="s-title"></h2>
 
@@ -33950,6 +33988,7 @@ $$('[data-toggle]:not([data-toggle^="wc-"])').forEach(b=>b.addEventListener("cli
   b.classList.toggle("on");
   const on = b.classList.contains("on");
   const kind = b.dataset.toggle.includes("love") ? "Loved" : "Saved";
+  if(on) riseStar(b);
   toast(on ? kind : (kind==="Loved" ? "Love removed" : "Removed from saved"));
 }));
 
@@ -34732,6 +34771,21 @@ function paintKeepState(){
   paintLike($("#card-like"), sessionTarget());
 }
 
+/* a small star floats up from whatever was just kept */
+function riseStar(el){
+  try{
+    if(!el || !el.getBoundingClientRect) return;
+    const r = el.getBoundingClientRect();
+    const s = document.createElement("div");
+    s.className = "rise-star"; s.textContent = "✦";
+    s.style.left = (r.left + r.width/2) + "px";
+    s.style.top  = r.top + "px";
+    document.body.appendChild(s);
+    s.addEventListener("animationend", ()=>s.remove());
+    setTimeout(()=>s.remove(), 2000);
+  }catch(e){}
+}
+
 async function toggleLike(t, el){
   if(!t) return;
   if(!me){ pendingAction = "love"; openAuth(); return; }
@@ -34753,6 +34807,7 @@ async function toggleLike(t, el){
     if(error){ toast("Could not save that"); return; }
     mine.loved.add(key);
     likeCounts.set(key, (likeCounts.get(key) || 0) + 1);
+    riseStar(el);
     toast("Saved");
   }
   paintLike(el, t);
@@ -35578,7 +35633,7 @@ function drawToday(){
 function keepCode(c, fromEl){
   if(play.sky.some(x=>x.id===c.id)) return;
   play.sky.push({id:c.id, sn:c.sn, title:c.title, icon:c.icon_key||"star", who:c.attribution}); savePlay(); pushPlayState();
-  if(fromEl) burstAt(fromEl, aura(), 14, 80); buzz(12);
+  if(fromEl){ burstAt(fromEl, aura(), 14, 80); riseStar(fromEl); } buzz(12);
   if(play.sky.length>=3 && !play.celebrated){ play.celebrated=true; savePlay(); pushPlayState(); setTimeout(celebrate,400); }
   else toast("Added to your sky");
 }
